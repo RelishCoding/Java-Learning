@@ -1,6 +1,8 @@
 package com.itheima;
 
 import javax.swing.*;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 
 // 自定义窗口类，创建对象，展示一个主窗口
 public class MainFrame extends JFrame {
@@ -24,6 +26,8 @@ public class MainFrame extends JFrame {
         initImage();
         // 3、初始化系统菜单，点击弹出菜单：退出系统和重启游戏
         initMenu();
+        // 4、给当前窗口绑定上下左右按键事件
+        initKeyPressEvent();
 
         // 设置窗口的显示
         this.setVisible(true);
@@ -100,5 +104,54 @@ public class MainFrame extends JFrame {
         });
         menuBar.add(menu); // 添加到菜单条中
         this.setJMenuBar(menuBar);
+    }
+
+    private void initKeyPressEvent() {
+        // 给当前窗口绑定上下左右按键事件
+        this.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                // 获取当前按钮的编号
+                int keyCode = e.getKeyCode();
+                // 判断这个编号是否是上下左右的按键
+                switch (keyCode) {
+                    case KeyEvent.VK_UP:
+                        // 用户按了上键，让图片向上移动
+                        switchAndMove(Direction.UP);
+                        break;
+                    case KeyEvent.VK_DOWN:
+                        // 用户按了下键，让图片向下移动
+                        switchAndMove(Direction.DOWN);
+                        break;
+                    case KeyEvent.VK_LEFT:
+                        // 用户按了左键，让图片向左移动
+                        switchAndMove(Direction.LEFT);
+                        break;
+                    case KeyEvent.VK_RIGHT:
+                        // 用户按了右键，让图片向右移动
+                        switchAndMove(Direction.RIGHT);
+                        break;
+                }
+            }
+        });
+    }
+
+    // 控制数据交换和图片移动
+    private void switchAndMove(Direction direction) {
+        // 判断图片的方向，再控制图片移动
+        switch (direction) {
+            case UP:
+                System.out.println("UP");
+                break;
+            case DOWN:
+                System.out.println("DOWN");
+                break;
+            case LEFT:
+                System.out.println("LEFT");
+                break;
+            case RIGHT:
+                System.out.println("RIGHT");
+                break;
+        }
     }
 }
