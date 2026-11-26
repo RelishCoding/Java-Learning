@@ -18,6 +18,8 @@ public class MainFrame extends JFrame {
     public MainFrame() {
         // 1、调用一个初始化方法：初始化窗口大小等信息
         initFrame();
+        // 打乱数组色块的顺序，再展示图片
+        initRandomArray();
         // 2、初始化界面：展示数字色块
         initImage();
         // 3、初始化系统菜单，点击弹出菜单：退出系统和重启游戏
@@ -38,6 +40,23 @@ public class MainFrame extends JFrame {
         this.setLocationRelativeTo(null);
         // 设置布局方式为绝对位置定位
         this.setLayout(null);
+    }
+
+    private void initRandomArray() {
+        // 打乱二维数组中的元素顺序
+        for (int i = 0; i < imageData.length; i++) {
+            for (int j = 0; j < imageData[i].length; j++) {
+                // 随机两个行列位置，让这两个位置交换
+                int i1 = (int) (Math.random() * imageData.length);
+                int j1 = (int) (Math.random() * imageData.length);
+                int i2 = (int) (Math.random() * imageData.length);
+                int j2 = (int) (Math.random() * imageData.length);
+
+                int temp = imageData[i1][j1];
+                imageData[i1][j1] = imageData[i2][j2];
+                imageData[i2][j2] = temp;
+            }
+        }
     }
 
     private void initImage() {
