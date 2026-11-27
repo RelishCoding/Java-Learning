@@ -1,6 +1,7 @@
 package com.itheima;
 
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
@@ -28,6 +29,8 @@ public class MainFrame extends JFrame {
             {9, 10, 11, 12},
             {13, 14, 15, 0}
     };
+
+    private int count; // 统计总共移动的步数
 
     public MainFrame() {
         // 1、调用一个初始化方法：初始化窗口大小等信息
@@ -93,6 +96,16 @@ public class MainFrame extends JFrame {
         // 先清空窗口上的全部图层
         this.getContentPane().removeAll();
 
+        // 刷新界面时，可以给界面显示步数
+        // 给窗口添加一个展示文字的组件
+        JLabel countTxt = new JLabel("当前移动" + count + "步");
+        countTxt.setBounds(20, 20, 100, 20);
+        // 把文字展示成红色
+        countTxt.setForeground(Color.RED);
+        // 加粗
+        countTxt.setFont(new Font("楷体", Font.BOLD, 12));
+        this.add(countTxt);
+
         // 判断是否赢了
         if (isWin()) {
             // 展示胜利的图片
@@ -151,9 +164,10 @@ public class MainFrame extends JFrame {
         JMenuItem restartJi = new JMenuItem("重启游戏");
         menu.add(restartJi);
         restartJi.addActionListener(e -> {
-            // todo 重启游戏: 从新打乱二维数组重的顺序。重新刷新界面。
-            // initRandomArray();
-            // initImage();
+            // 重启游戏：重新打乱二维数组中的顺序，重新刷新界面
+            count = 0;
+            initRandomArray();
+            initImage();
         });
         menuBar.add(menu); // 添加到菜单条中
         this.setJMenuBar(menuBar);
@@ -203,7 +217,7 @@ public class MainFrame extends JFrame {
                     imageData[row - 1][col] = temp;
                     // 更新当前空白色块的位置
                     row--;
-                    // count++;
+                    count++;
                 }
                 break;
             case DOWN:
@@ -215,7 +229,7 @@ public class MainFrame extends JFrame {
                     imageData[row + 1][col] = temp;
                     // 更新当前空白色块的位置
                     row++;
-                    // count++;
+                    count++;
                 }
                 break;
             case LEFT:
@@ -228,7 +242,7 @@ public class MainFrame extends JFrame {
                     imageData[row][col - 1] = temp;
                     // 更新当前空白色块的位置
                     col--;
-                    // count++;
+                    count++;
                 }
                 break;
             case RIGHT:
@@ -240,7 +254,7 @@ public class MainFrame extends JFrame {
                     imageData[row][col + 1] = temp;
                     // 更新当前空白色块的位置
                     col++;
-                    // count++;
+                    count++;
                 }
                 break;
         }
